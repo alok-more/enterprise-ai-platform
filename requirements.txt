@@ -1,0 +1,8 @@
+# --- Milestone 1: core web framework + testing only ---
+# Later milestones will append: sqlalchemy, alembic, asyncpg, pydantic-settings,
+# python-jose, passlib, openai, langchain, langgraph, chromadb, celery, redis, etc.
+
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pytest==8.3.3
+httpx==0.27.2
