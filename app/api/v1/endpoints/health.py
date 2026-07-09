@@ -11,12 +11,9 @@ that distinction explicitly in Milestone 3.
 
 from fastapi import APIRouter
 
-router = APIRouter(tags=["health"])
+from app.core.config import settings
 
-# This will move to app/core/config.py in Milestone 2, once we build proper
-# settings management. Hardcoding it here for now is a deliberate, temporary
-# shortcut — not an oversight.
-APP_VERSION = "0.1.0"
+router = APIRouter(tags=["health"])
 
 
 @router.get("/health")
@@ -31,4 +28,4 @@ async def health_check() -> dict[str, str]:
 @router.get("/version")
 async def version() -> dict[str, str]:
     """Returns the current API version string."""
-    return {"version": APP_VERSION}
+    return {"version": settings.APP_VERSION}
